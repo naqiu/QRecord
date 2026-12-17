@@ -178,4 +178,4 @@ Known limitations:
 
 ## License
 
-Licensed under either of MIT or Apache-2.0, at your option. See `LICENSE-MIT` and `LICENSE-APACHE`.
+QRecord is open source under the MIT License. See [LICENSE-MIT](LICENSE-MIT).
