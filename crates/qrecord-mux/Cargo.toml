@@ -1,0 +1,11 @@
+[package]
+name = "qrecord-mux"
+description = "Crash-safe fragmented MP4 writer, recovery scanner and remuxer for QRecord"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+
+[dev-dependencies]

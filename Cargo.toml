@@ -1,0 +1,43 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+rust-version = "1.90"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+qrecord-core = { path = "crates/qrecord-core" }
+windows = "0.62"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+thiserror = "2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+# Keep unwinding: the panic hook in qrecord-core must get a chance to log and flush.
+panic = "unwind"
+
+# No debug info in dev builds: full DWARF/PDB for GPUI + the Windows bindings
+# made target\debug 7 GB. Without it the tree stays around 1 GB.
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.dev.package."*"]
+opt-level = 1
+
+# Our own hot paths (pixel conversion, muxer, probe loops) are optimised even in
+# dev builds; otherwise BGRA->NV12 on 1080p takes hundreds of ms per frame.
+[profile.dev.package.qrecord-media]
+opt-level = 3
+[profile.dev.package.qrecord-mux]
+opt-level = 3
+[profile.dev.package.qrecord-capture]
+opt-level = 2

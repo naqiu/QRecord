@@ -1,0 +1,26 @@
+[package]
+name = "qrecord-app"
+description = "QRecord desktop app (GPUI)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "qrecord"
+path = "src/main.rs"
+
+[dependencies]
+# `windows-manifest` (a default GPUI feature via embed-resource) crashes in its
+# build script on this machine's portable SDK, and `wayland`/`x11` are Linux-only.
+# The app embeds its own DPI-aware manifest in a later milestone.
+gpui = { version = "=0.3.0", default-features = false }
+gpui_platform = "=0.3.0"
+qrecord-core.workspace = true
+qrecord-capture = { path = "../qrecord-capture" }
+qrecord-media = { path = "../qrecord-media" }
+qrecord-mux = { path = "../qrecord-mux" }
+tracing.workspace = true
+# Same version GPUI uses for RenderImage frames; used to display the frozen
+# desktop frame in the region selection overlay.
+image = { version = "0.25.1", default-features = false }

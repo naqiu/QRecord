@@ -1,0 +1,8 @@
+/target
+/qrecord.exe
+**/*.rs.bk
+*.pdb
+*.dmp
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+[package]
+name = "qrecord-capture"
+description = "Windows Graphics Capture session and frame pacing for QRecord"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "capture-probe"
+path = "src/main.rs"
+
+[dependencies]
+windows-capture = "2.0.1"
+tracing.workspace = true
